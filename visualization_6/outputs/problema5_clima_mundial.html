@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f79513bfa5e08db4770178d8d2a810ce {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 10px; left: 50px; z-index: 9999;
+                background-color: rgba(255, 255, 255, 0.92); padding: 10px 15px;
+                border-radius: 5px; border: 1px solid #ccc; font-family: Arial;">
+        <h4 style="margin: 0; font-size: 16px; color: #333;">Clima Mundial: Temperatura Média e Precipitação (Open-Meteo)</h4>
+    </div>
+    
+    
+<div style="position: fixed; bottom: 30px; left: 20px; z-index: 9999;
+            background-color: rgba(255,255,255,0.92); padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 12px;">
+    <b>Temperatura Média Anual</b><br>
+    <i style="background:#2c7bb6; width:12px; height:12px; display:inline-block;"></i> < 10°C (Frio)<br>
+    <i style="background:#abd9e9; width:12px; height:12px; display:inline-block;"></i> 10°C - 18°C (Ameno)<br>
+    <i style="background:#fdae61; width:12px; height:12px; display:inline-block;"></i> 18°C - 24°C (Quente)<br>
+    <i style="background:#d7191c; width:12px; height:12px; display:inline-block;"></i> ≥ 24°C (Muito Quente)<br>
+    <small>*Raio proporcional à precipitação acumulada</small>
+</div>
+    
+            <div class="folium-map" id="map_f79513bfa5e08db4770178d8d2a810ce" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f79513bfa5e08db4770178d8d2a810ce = L.map(
+                "map_f79513bfa5e08db4770178d8d2a810ce",
+                {
+                    center: [15.0, 10.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_045e1b5f2e40f6168c267c9bd4bd87e6 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_045e1b5f2e40f6168c267c9bd4bd87e6.addTo(map_f79513bfa5e08db4770178d8d2a810ce);
+        
+    
+            var feature_group_234a5dda68586dc065a59830ae0ba2a7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9ef7540f5f9a99ecea7202b1554822f7 = L.circleMarker(
+                [64.15, -21.94],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.408181818181818, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_bda049ade0a522175be9ac6f263a398a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b67649ff667a8f8accf915e5fc4bc35b = $(`<div id="html_b67649ff667a8f8accf915e5fc4bc35b" style="width: 100.0%; height: 100.0%;">     <b>Reykjavik (Islândia)</b><br>     Temp. Média Anual: <b>6.1 °C</b><br>     Temp. Mínima Absoluta: -13.7 °C<br>     Temp. Máxima Absoluta: 19.8 °C<br>     Precipitação Acumulada: <b>1584.9 mm</b>     </div>`)[0];
+                popup_bda049ade0a522175be9ac6f263a398a.setContent(html_b67649ff667a8f8accf915e5fc4bc35b);
+            
+        
+
+        circle_marker_9ef7540f5f9a99ecea7202b1554822f7.bindPopup(popup_bda049ade0a522175be9ac6f263a398a)
+        ;
+
+        
+    
+    
+            circle_marker_9ef7540f5f9a99ecea7202b1554822f7.bindTooltip(
+                `<div>
+                     Reykjavik: 6.1°C | 1584.9 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_faecf7bb3640f64f8c0342ffb51aebb4 = L.circleMarker(
+                [55.75, 37.62],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.1836363636363645, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_48c267b33945e8b1170e6fadd4b12335 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_78efd895c02ac0a793975c0b452beeb5 = $(`<div id="html_78efd895c02ac0a793975c0b452beeb5" style="width: 100.0%; height: 100.0%;">     <b>Moscou (Rússia)</b><br>     Temp. Média Anual: <b>8.1 °C</b><br>     Temp. Mínima Absoluta: -17.0 °C<br>     Temp. Máxima Absoluta: 35.1 °C<br>     Precipitação Acumulada: <b>680.2 mm</b>     </div>`)[0];
+                popup_48c267b33945e8b1170e6fadd4b12335.setContent(html_78efd895c02ac0a793975c0b452beeb5);
+            
+        
+
+        circle_marker_faecf7bb3640f64f8c0342ffb51aebb4.bindPopup(popup_48c267b33945e8b1170e6fadd4b12335)
+        ;
+
+        
+    
+    
+            circle_marker_faecf7bb3640f64f8c0342ffb51aebb4.bindTooltip(
+                `<div>
+                     Moscou: 8.1°C | 680.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae8cf1d264b82beb0eed2992b8816eb1 = L.circleMarker(
+                [51.51, -0.13],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.576363636363636, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_48d59a8ebace37fc47f8a351c5a59347 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_04620515190b3ce719a9da1da56867af = $(`<div id="html_04620515190b3ce719a9da1da56867af" style="width: 100.0%; height: 100.0%;">     <b>Londres (Reino Unido)</b><br>     Temp. Média Anual: <b>12.4 °C</b><br>     Temp. Mínima Absoluta: -4.6 °C<br>     Temp. Máxima Absoluta: 33.5 °C<br>     Precipitação Acumulada: <b>613.4 mm</b>     </div>`)[0];
+                popup_48d59a8ebace37fc47f8a351c5a59347.setContent(html_04620515190b3ce719a9da1da56867af);
+            
+        
+
+        circle_marker_ae8cf1d264b82beb0eed2992b8816eb1.bindPopup(popup_48d59a8ebace37fc47f8a351c5a59347)
+        ;
+
+        
+    
+    
+            circle_marker_ae8cf1d264b82beb0eed2992b8816eb1.bindTooltip(
+                `<div>
+                     Londres: 12.4°C | 613.4 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc42f3cfa511cec6874952f722747544 = L.circleMarker(
+                [40.71, -74.01],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.2, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_8966b6f6bad6b9bc61446e6156339867 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e2a5ffefff5bb52a52263cc02a1a9c0c = $(`<div id="html_e2a5ffefff5bb52a52263cc02a1a9c0c" style="width: 100.0%; height: 100.0%;">     <b>Nova York (EUA)</b><br>     Temp. Média Anual: <b>12.5 °C</b><br>     Temp. Mínima Absoluta: -16.8 °C<br>     Temp. Máxima Absoluta: 40.4 °C<br>     Precipitação Acumulada: <b>1122.0 mm</b>     </div>`)[0];
+                popup_8966b6f6bad6b9bc61446e6156339867.setContent(html_e2a5ffefff5bb52a52263cc02a1a9c0c);
+            
+        
+
+        circle_marker_fc42f3cfa511cec6874952f722747544.bindPopup(popup_8966b6f6bad6b9bc61446e6156339867)
+        ;
+
+        
+    
+    
+            circle_marker_fc42f3cfa511cec6874952f722747544.bindTooltip(
+                `<div>
+                     Nova York: 12.5°C | 1122.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_75609d4be321e8802319600eb4808498 = L.circleMarker(
+                [35.68, 139.69],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.019090909090908, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_712eef4a4a3b0046a6a7de252165cc53 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6e535a8e7240794d77ab2dc5cdf346dc = $(`<div id="html_6e535a8e7240794d77ab2dc5cdf346dc" style="width: 100.0%; height: 100.0%;">     <b>Tóquio (Japão)</b><br>     Temp. Média Anual: <b>16.8 °C</b><br>     Temp. Mínima Absoluta: -1.9 °C<br>     Temp. Máxima Absoluta: 38.7 °C<br>     Precipitação Acumulada: <b>1322.1 mm</b>     </div>`)[0];
+                popup_712eef4a4a3b0046a6a7de252165cc53.setContent(html_6e535a8e7240794d77ab2dc5cdf346dc);
+            
+        
+
+        circle_marker_75609d4be321e8802319600eb4808498.bindPopup(popup_712eef4a4a3b0046a6a7de252165cc53)
+        ;
+
+        
+    
+    
+            circle_marker_75609d4be321e8802319600eb4808498.bindTooltip(
+                `<div>
+                     Tóquio: 16.8°C | 1322.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad7fe6e71379c3c070b46f2c3da13ca9 = L.circleMarker(
+                [30.04, 31.24],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_f245f7ae7d3ee96760d239c0c956cdc8 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e39a604d94dcdf81fd656b50f262677e = $(`<div id="html_e39a604d94dcdf81fd656b50f262677e" style="width: 100.0%; height: 100.0%;">     <b>Cairo (Egito)</b><br>     Temp. Média Anual: <b>24.2 °C</b><br>     Temp. Mínima Absoluta: 6.7 °C<br>     Temp. Máxima Absoluta: 44.4 °C<br>     Precipitação Acumulada: <b>14.2 mm</b>     </div>`)[0];
+                popup_f245f7ae7d3ee96760d239c0c956cdc8.setContent(html_e39a604d94dcdf81fd656b50f262677e);
+            
+        
+
+        circle_marker_ad7fe6e71379c3c070b46f2c3da13ca9.bindPopup(popup_f245f7ae7d3ee96760d239c0c956cdc8)
+        ;
+
+        
+    
+    
+            circle_marker_ad7fe6e71379c3c070b46f2c3da13ca9.bindTooltip(
+                `<div>
+                     Cairo: 24.2°C | 14.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2053678b2b243cd197c6d80e2e8fd3f1 = L.circleMarker(
+                [28.61, 77.21],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.509090909090909, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_36c6cf018ee7f9df02b4c3573a711759 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_281473dd491cfaf77a022861741f5a56 = $(`<div id="html_281473dd491cfaf77a022861741f5a56" style="width: 100.0%; height: 100.0%;">     <b>Nova Délhi (Índia)</b><br>     Temp. Média Anual: <b>25.4 °C</b><br>     Temp. Mínima Absoluta: 7.8 °C<br>     Temp. Máxima Absoluta: 43.8 °C<br>     Precipitação Acumulada: <b>716.0 mm</b>     </div>`)[0];
+                popup_36c6cf018ee7f9df02b4c3573a711759.setContent(html_281473dd491cfaf77a022861741f5a56);
+            
+        
+
+        circle_marker_2053678b2b243cd197c6d80e2e8fd3f1.bindPopup(popup_36c6cf018ee7f9df02b4c3573a711759)
+        ;
+
+        
+    
+    
+            circle_marker_2053678b2b243cd197c6d80e2e8fd3f1.bindTooltip(
+                `<div>
+                     Nova Délhi: 25.4°C | 716.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dbb9bccf84c163045abd1043810d4874 = L.circleMarker(
+                [25.2, 55.27],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_bc09f8256da20196d6101b2379ee6886 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3f03df80c9425b8e7a9b2e7441517d7d = $(`<div id="html_3f03df80c9425b8e7a9b2e7441517d7d" style="width: 100.0%; height: 100.0%;">     <b>Dubai (Emirados Árabes)</b><br>     Temp. Média Anual: <b>28.5 °C</b><br>     Temp. Mínima Absoluta: 12.4 °C<br>     Temp. Máxima Absoluta: 46.6 °C<br>     Precipitação Acumulada: <b>37.1 mm</b>     </div>`)[0];
+                popup_bc09f8256da20196d6101b2379ee6886.setContent(html_3f03df80c9425b8e7a9b2e7441517d7d);
+            
+        
+
+        circle_marker_dbb9bccf84c163045abd1043810d4874.bindPopup(popup_bc09f8256da20196d6101b2379ee6886)
+        ;
+
+        
+    
+    
+            circle_marker_dbb9bccf84c163045abd1043810d4874.bindTooltip(
+                `<div>
+                     Dubai: 28.5°C | 37.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d105bf92c9ac3f0b26085a15beb838f6 = L.circleMarker(
+                [19.43, -99.13],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.730909090909092, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_e9e84871dc450d93599de5c27be9418a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_045ef1a3c97cf571ac3498bdb795b933 = $(`<div id="html_045ef1a3c97cf571ac3498bdb795b933" style="width: 100.0%; height: 100.0%;">     <b>Cidade do México (México)</b><br>     Temp. Média Anual: <b>17.4 °C</b><br>     Temp. Mínima Absoluta: 5.1 °C<br>     Temp. Máxima Absoluta: 32.4 °C<br>     Precipitação Acumulada: <b>1400.4 mm</b>     </div>`)[0];
+                popup_e9e84871dc450d93599de5c27be9418a.setContent(html_045ef1a3c97cf571ac3498bdb795b933);
+            
+        
+
+        circle_marker_d105bf92c9ac3f0b26085a15beb838f6.bindPopup(popup_e9e84871dc450d93599de5c27be9418a)
+        ;
+
+        
+    
+    
+            circle_marker_d105bf92c9ac3f0b26085a15beb838f6.bindTooltip(
+                `<div>
+                     Cidade do México: 17.4°C | 1400.4 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_892179bb668f1c3e2f13eef02c55ba26 = L.circleMarker(
+                [13.76, 100.5],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.23, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_48d2e02eb0b5bb68ffa59180a82c237a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_631e637d37a27f2549a97d58ff3e90e7 = $(`<div id="html_631e637d37a27f2549a97d58ff3e90e7" style="width: 100.0%; height: 100.0%;">     <b>Bangkok (Tailândia)</b><br>     Temp. Média Anual: <b>28.2 °C</b><br>     Temp. Mínima Absoluta: 17.5 °C<br>     Temp. Máxima Absoluta: 38.8 °C<br>     Precipitação Acumulada: <b>1675.3 mm</b>     </div>`)[0];
+                popup_48d2e02eb0b5bb68ffa59180a82c237a.setContent(html_631e637d37a27f2549a97d58ff3e90e7);
+            
+        
+
+        circle_marker_892179bb668f1c3e2f13eef02c55ba26.bindPopup(popup_48d2e02eb0b5bb68ffa59180a82c237a)
+        ;
+
+        
+    
+    
+            circle_marker_892179bb668f1c3e2f13eef02c55ba26.bindTooltip(
+                `<div>
+                     Bangkok: 28.2°C | 1675.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c3e9515bdd9413a8ae4e9e2584551a7 = L.circleMarker(
+                [6.52, 3.38],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.959090909090909, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_cb8fe03ab70a2805a69ffeb67a7b3493 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a47292e32384bb6a770df6ec464fa1b8 = $(`<div id="html_a47292e32384bb6a770df6ec464fa1b8" style="width: 100.0%; height: 100.0%;">     <b>Lagos (Nigéria)</b><br>     Temp. Média Anual: <b>27.2 °C</b><br>     Temp. Mínima Absoluta: 22.3 °C<br>     Temp. Máxima Absoluta: 34.8 °C<br>     Precipitação Acumulada: <b>1645.5 mm</b>     </div>`)[0];
+                popup_cb8fe03ab70a2805a69ffeb67a7b3493.setContent(html_a47292e32384bb6a770df6ec464fa1b8);
+            
+        
+
+        circle_marker_5c3e9515bdd9413a8ae4e9e2584551a7.bindPopup(popup_cb8fe03ab70a2805a69ffeb67a7b3493)
+        ;
+
+        
+    
+    
+            circle_marker_5c3e9515bdd9413a8ae4e9e2584551a7.bindTooltip(
+                `<div>
+                     Lagos: 27.2°C | 1645.5 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6270cac53b56f4a5ccbe818d0e3c25c2 = L.circleMarker(
+                [4.71, -74.07],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.033636363636363, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_b20b6dc4e7217f4c43227ccc66ca16b5 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1c8ed2e0f8c1c7378a16c7410c73c178 = $(`<div id="html_1c8ed2e0f8c1c7378a16c7410c73c178" style="width: 100.0%; height: 100.0%;">     <b>Bogotá (Colômbia)</b><br>     Temp. Média Anual: <b>13.7 °C</b><br>     Temp. Mínima Absoluta: 3.7 °C<br>     Temp. Máxima Absoluta: 22.9 °C<br>     Precipitação Acumulada: <b>1543.7 mm</b>     </div>`)[0];
+                popup_b20b6dc4e7217f4c43227ccc66ca16b5.setContent(html_1c8ed2e0f8c1c7378a16c7410c73c178);
+            
+        
+
+        circle_marker_6270cac53b56f4a5ccbe818d0e3c25c2.bindPopup(popup_b20b6dc4e7217f4c43227ccc66ca16b5)
+        ;
+
+        
+    
+    
+            circle_marker_6270cac53b56f4a5ccbe818d0e3c25c2.bindTooltip(
+                `<div>
+                     Bogotá: 13.7°C | 1543.7 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_604d47404ca25a94451b0d2c543f1e46 = L.circleMarker(
+                [1.35, 103.82],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.12545454545455, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_0339e37dffb1a75bd64d7ec89c308a1f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_64ddcde403da78616c59101c28184b0b = $(`<div id="html_64ddcde403da78616c59101c28184b0b" style="width: 100.0%; height: 100.0%;">     <b>Singapura (Singapura)</b><br>     Temp. Média Anual: <b>26.7 °C</b><br>     Temp. Mínima Absoluta: 21.5 °C<br>     Temp. Máxima Absoluta: 34.0 °C<br>     Precipitação Acumulada: <b>2873.8 mm</b>     </div>`)[0];
+                popup_0339e37dffb1a75bd64d7ec89c308a1f.setContent(html_64ddcde403da78616c59101c28184b0b);
+            
+        
+
+        circle_marker_604d47404ca25a94451b0d2c543f1e46.bindPopup(popup_0339e37dffb1a75bd64d7ec89c308a1f)
+        ;
+
+        
+    
+    
+            circle_marker_604d47404ca25a94451b0d2c543f1e46.bindTooltip(
+                `<div>
+                     Singapura: 26.7°C | 2873.8 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16c40bde347be50cb8932e2a12e799f8 = L.circleMarker(
+                [-3.12, -60.02],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.071818181818184, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_6106b846dbff7b17b1b9f8c498fab6f7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e6be34edf831a9b49eff0f9b8e7e0b9f = $(`<div id="html_e6be34edf831a9b49eff0f9b8e7e0b9f" style="width: 100.0%; height: 100.0%;">     <b>Manaus (Brasil)</b><br>     Temp. Média Anual: <b>27.3 °C</b><br>     Temp. Mínima Absoluta: 22.8 °C<br>     Temp. Máxima Absoluta: 35.0 °C<br>     Precipitação Acumulada: <b>2317.9 mm</b>     </div>`)[0];
+                popup_6106b846dbff7b17b1b9f8c498fab6f7.setContent(html_e6be34edf831a9b49eff0f9b8e7e0b9f);
+            
+        
+
+        circle_marker_16c40bde347be50cb8932e2a12e799f8.bindPopup(popup_6106b846dbff7b17b1b9f8c498fab6f7)
+        ;
+
+        
+    
+    
+            circle_marker_16c40bde347be50cb8932e2a12e799f8.bindTooltip(
+                `<div>
+                     Manaus: 27.3°C | 2317.9 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d28a4b416f77338fcb412d5b65fa4ee2 = L.circleMarker(
+                [-1.29, 36.82],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.992727272727273, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_40ec14cc6ab03dfd4ad66e47542963e0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5cdf6b2a8473871372bdf96f67a85fcf = $(`<div id="html_5cdf6b2a8473871372bdf96f67a85fcf" style="width: 100.0%; height: 100.0%;">     <b>Nairóbi (Quênia)</b><br>     Temp. Média Anual: <b>19.4 °C</b><br>     Temp. Mínima Absoluta: 11.1 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>769.2 mm</b>     </div>`)[0];
+                popup_40ec14cc6ab03dfd4ad66e47542963e0.setContent(html_5cdf6b2a8473871372bdf96f67a85fcf);
+            
+        
+
+        circle_marker_d28a4b416f77338fcb412d5b65fa4ee2.bindPopup(popup_40ec14cc6ab03dfd4ad66e47542963e0)
+        ;
+
+        
+    
+    
+            circle_marker_d28a4b416f77338fcb412d5b65fa4ee2.bindTooltip(
+                `<div>
+                     Nairóbi: 19.4°C | 769.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2eed3125c1d7b4fd89142e7d8062616 = L.circleMarker(
+                [-12.05, -77.04],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_92ec2da98298ac9f9c3dbd8b3a2392fe = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f44fda1fa717314b2fd0d1f31e07f42a = $(`<div id="html_f44fda1fa717314b2fd0d1f31e07f42a" style="width: 100.0%; height: 100.0%;">     <b>Lima (Peru)</b><br>     Temp. Média Anual: <b>18.7 °C</b><br>     Temp. Mínima Absoluta: 12.7 °C<br>     Temp. Máxima Absoluta: 26.7 °C<br>     Precipitação Acumulada: <b>61.1 mm</b>     </div>`)[0];
+                popup_92ec2da98298ac9f9c3dbd8b3a2392fe.setContent(html_f44fda1fa717314b2fd0d1f31e07f42a);
+            
+        
+
+        circle_marker_f2eed3125c1d7b4fd89142e7d8062616.bindPopup(popup_92ec2da98298ac9f9c3dbd8b3a2392fe)
+        ;
+
+        
+    
+    
+            circle_marker_f2eed3125c1d7b4fd89142e7d8062616.bindTooltip(
+                `<div>
+                     Lima: 18.7°C | 61.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5c58a7c105a85e7c2e60e86d09c402f = L.circleMarker(
+                [-23.55, -46.63],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.684545454545454, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_06336bb320a800324c1ccc54b37f0dc4 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2a2ec5e06df211cd5633e4ba9d57619c = $(`<div id="html_2a2ec5e06df211cd5633e4ba9d57619c" style="width: 100.0%; height: 100.0%;">     <b>São Paulo (Brasil)</b><br>     Temp. Média Anual: <b>20.4 °C</b><br>     Temp. Mínima Absoluta: 5.7 °C<br>     Temp. Máxima Absoluta: 35.9 °C<br>     Precipitação Acumulada: <b>1285.3 mm</b>     </div>`)[0];
+                popup_06336bb320a800324c1ccc54b37f0dc4.setContent(html_2a2ec5e06df211cd5633e4ba9d57619c);
+            
+        
+
+        circle_marker_b5c58a7c105a85e7c2e60e86d09c402f.bindPopup(popup_06336bb320a800324c1ccc54b37f0dc4)
+        ;
+
+        
+    
+    
+            circle_marker_b5c58a7c105a85e7c2e60e86d09c402f.bindTooltip(
+                `<div>
+                     São Paulo: 20.4°C | 1285.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce72d45bf71832e6db82d01ba390cf69 = L.circleMarker(
+                [-26.2, 28.05],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.681818181818182, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_9623a9a86cf318868b4e716d7ade48fe = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_7be3a69e8249d89569d72a66673d6e23 = $(`<div id="html_7be3a69e8249d89569d72a66673d6e23" style="width: 100.0%; height: 100.0%;">     <b>Joanesburgo (África do Sul)</b><br>     Temp. Média Anual: <b>15.7 °C</b><br>     Temp. Mínima Absoluta: -1.3 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>955.0 mm</b>     </div>`)[0];
+                popup_9623a9a86cf318868b4e716d7ade48fe.setContent(html_7be3a69e8249d89569d72a66673d6e23);
+            
+        
+
+        circle_marker_ce72d45bf71832e6db82d01ba390cf69.bindPopup(popup_9623a9a86cf318868b4e716d7ade48fe)
+        ;
+
+        
+    
+    
+            circle_marker_ce72d45bf71832e6db82d01ba390cf69.bindTooltip(
+                `<div>
+                     Joanesburgo: 15.7°C | 955.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43f3f1d0fa60f905cd81fd5f1f2ace42 = L.circleMarker(
+                [-33.87, 151.21],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.502727272727272, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_0c3d10568793d2d8accfad9e1d7a7438 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c3d9ee09e97237fb7a00270410ea22a9 = $(`<div id="html_c3d9ee09e97237fb7a00270410ea22a9" style="width: 100.0%; height: 100.0%;">     <b>Sydney (Austrália)</b><br>     Temp. Média Anual: <b>17.9 °C</b><br>     Temp. Mínima Absoluta: 3.6 °C<br>     Temp. Máxima Absoluta: 39.1 °C<br>     Precipitação Acumulada: <b>1265.3 mm</b>     </div>`)[0];
+                popup_0c3d10568793d2d8accfad9e1d7a7438.setContent(html_c3d9ee09e97237fb7a00270410ea22a9);
+            
+        
+
+        circle_marker_43f3f1d0fa60f905cd81fd5f1f2ace42.bindPopup(popup_0c3d10568793d2d8accfad9e1d7a7438)
+        ;
+
+        
+    
+    
+            circle_marker_43f3f1d0fa60f905cd81fd5f1f2ace42.bindTooltip(
+                `<div>
+                     Sydney: 17.9°C | 1265.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d713e53166194522f6aa9138136e64d = L.circleMarker(
+                [-54.8, -68.3],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_234a5dda68586dc065a59830ae0ba2a7);
+        
+    
+        var popup_3914d49786cc6ca569eeae5804e49da3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_95b138c64db17d816c223d98875983b8 = $(`<div id="html_95b138c64db17d816c223d98875983b8" style="width: 100.0%; height: 100.0%;">     <b>Ushuaia (Argentina)</b><br>     Temp. Média Anual: <b>5.1 °C</b><br>     Temp. Mínima Absoluta: -9.2 °C<br>     Temp. Máxima Absoluta: 20.9 °C<br>     Precipitação Acumulada: <b>1144.0 mm</b>     </div>`)[0];
+                popup_3914d49786cc6ca569eeae5804e49da3.setContent(html_95b138c64db17d816c223d98875983b8);
+            
+        
+
+        circle_marker_3d713e53166194522f6aa9138136e64d.bindPopup(popup_3914d49786cc6ca569eeae5804e49da3)
+        ;
+
+        
+    
+    
+            circle_marker_3d713e53166194522f6aa9138136e64d.bindTooltip(
+                `<div>
+                     Ushuaia: 5.1°C | 1144.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_234a5dda68586dc065a59830ae0ba2a7.addTo(map_f79513bfa5e08db4770178d8d2a810ce);
+        
+    
+            var feature_group_73a96d250b112349c02198c0c9f26448 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7a6eeb7acef3e71e4a6527939b126d8c = L.circleMarker(
+                [64.15, -21.94],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_979b946f81e2c6ea199e5368b3e6552e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9b1a05569cff8fce1836307b80ef142c = $(`<div id="html_9b1a05569cff8fce1836307b80ef142c" style="width: 100.0%; height: 100.0%;">     <b>Reykjavik (Islândia)</b><br>     Temp. Média Anual: <b>6.1 °C</b><br>     Temp. Mínima Absoluta: -13.7 °C<br>     Temp. Máxima Absoluta: 19.8 °C<br>     Precipitação Acumulada: <b>1584.9 mm</b>     </div>`)[0];
+                popup_979b946f81e2c6ea199e5368b3e6552e.setContent(html_9b1a05569cff8fce1836307b80ef142c);
+            
+        
+
+        circle_marker_7a6eeb7acef3e71e4a6527939b126d8c.bindPopup(popup_979b946f81e2c6ea199e5368b3e6552e)
+        ;
+
+        
+    
+    
+            circle_marker_7a6eeb7acef3e71e4a6527939b126d8c.bindTooltip(
+                `<div>
+                     Reykjavik: 6.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_61f47799b6d7bb71b511a7321f554faa = L.circleMarker(
+                [55.75, 37.62],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_27c79530a7745f9f855f67651e8d5e1b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5b2a134e2fb23229c50cbc6500066ac0 = $(`<div id="html_5b2a134e2fb23229c50cbc6500066ac0" style="width: 100.0%; height: 100.0%;">     <b>Moscou (Rússia)</b><br>     Temp. Média Anual: <b>8.1 °C</b><br>     Temp. Mínima Absoluta: -17.0 °C<br>     Temp. Máxima Absoluta: 35.1 °C<br>     Precipitação Acumulada: <b>680.2 mm</b>     </div>`)[0];
+                popup_27c79530a7745f9f855f67651e8d5e1b.setContent(html_5b2a134e2fb23229c50cbc6500066ac0);
+            
+        
+
+        circle_marker_61f47799b6d7bb71b511a7321f554faa.bindPopup(popup_27c79530a7745f9f855f67651e8d5e1b)
+        ;
+
+        
+    
+    
+            circle_marker_61f47799b6d7bb71b511a7321f554faa.bindTooltip(
+                `<div>
+                     Moscou: 8.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bfa808bd3002d807e4a569119a17b99b = L.circleMarker(
+                [51.51, -0.13],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_f336da8630147eb819e6bc9aaa01a05e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_880a226b92a9d4abb89b37bed56d3a1c = $(`<div id="html_880a226b92a9d4abb89b37bed56d3a1c" style="width: 100.0%; height: 100.0%;">     <b>Londres (Reino Unido)</b><br>     Temp. Média Anual: <b>12.4 °C</b><br>     Temp. Mínima Absoluta: -4.6 °C<br>     Temp. Máxima Absoluta: 33.5 °C<br>     Precipitação Acumulada: <b>613.4 mm</b>     </div>`)[0];
+                popup_f336da8630147eb819e6bc9aaa01a05e.setContent(html_880a226b92a9d4abb89b37bed56d3a1c);
+            
+        
+
+        circle_marker_bfa808bd3002d807e4a569119a17b99b.bindPopup(popup_f336da8630147eb819e6bc9aaa01a05e)
+        ;
+
+        
+    
+    
+            circle_marker_bfa808bd3002d807e4a569119a17b99b.bindTooltip(
+                `<div>
+                     Londres: 12.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_117b23c96030701a71b56c212f36dc59 = L.circleMarker(
+                [40.71, -74.01],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_7c37bbb438cfed855a753e923cd05c6e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ea0f0e908525a8c13b8f8dc9f0973360 = $(`<div id="html_ea0f0e908525a8c13b8f8dc9f0973360" style="width: 100.0%; height: 100.0%;">     <b>Nova York (EUA)</b><br>     Temp. Média Anual: <b>12.5 °C</b><br>     Temp. Mínima Absoluta: -16.8 °C<br>     Temp. Máxima Absoluta: 40.4 °C<br>     Precipitação Acumulada: <b>1122.0 mm</b>     </div>`)[0];
+                popup_7c37bbb438cfed855a753e923cd05c6e.setContent(html_ea0f0e908525a8c13b8f8dc9f0973360);
+            
+        
+
+        circle_marker_117b23c96030701a71b56c212f36dc59.bindPopup(popup_7c37bbb438cfed855a753e923cd05c6e)
+        ;
+
+        
+    
+    
+            circle_marker_117b23c96030701a71b56c212f36dc59.bindTooltip(
+                `<div>
+                     Nova York: 12.5°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e56703ed0c1434a85e946922ae911c31 = L.circleMarker(
+                [35.68, 139.69],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_770105f1f3c9d450ff1a0255d9be4f72 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_443f83ee27e8328496b426df2d0192db = $(`<div id="html_443f83ee27e8328496b426df2d0192db" style="width: 100.0%; height: 100.0%;">     <b>Tóquio (Japão)</b><br>     Temp. Média Anual: <b>16.8 °C</b><br>     Temp. Mínima Absoluta: -1.9 °C<br>     Temp. Máxima Absoluta: 38.7 °C<br>     Precipitação Acumulada: <b>1322.1 mm</b>     </div>`)[0];
+                popup_770105f1f3c9d450ff1a0255d9be4f72.setContent(html_443f83ee27e8328496b426df2d0192db);
+            
+        
+
+        circle_marker_e56703ed0c1434a85e946922ae911c31.bindPopup(popup_770105f1f3c9d450ff1a0255d9be4f72)
+        ;
+
+        
+    
+    
+            circle_marker_e56703ed0c1434a85e946922ae911c31.bindTooltip(
+                `<div>
+                     Tóquio: 16.8°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0f063e58561c68d6baa999f08d7f944 = L.circleMarker(
+                [30.04, 31.24],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_c5adb5dbddab1b2afec9707e00bb0951 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b3ebc3de8f8d6a4e84df8762aeb595f0 = $(`<div id="html_b3ebc3de8f8d6a4e84df8762aeb595f0" style="width: 100.0%; height: 100.0%;">     <b>Cairo (Egito)</b><br>     Temp. Média Anual: <b>24.2 °C</b><br>     Temp. Mínima Absoluta: 6.7 °C<br>     Temp. Máxima Absoluta: 44.4 °C<br>     Precipitação Acumulada: <b>14.2 mm</b>     </div>`)[0];
+                popup_c5adb5dbddab1b2afec9707e00bb0951.setContent(html_b3ebc3de8f8d6a4e84df8762aeb595f0);
+            
+        
+
+        circle_marker_e0f063e58561c68d6baa999f08d7f944.bindPopup(popup_c5adb5dbddab1b2afec9707e00bb0951)
+        ;
+
+        
+    
+    
+            circle_marker_e0f063e58561c68d6baa999f08d7f944.bindTooltip(
+                `<div>
+                     Cairo: 24.2°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9848b64fcf233f899db6512133af3876 = L.circleMarker(
+                [28.61, 77.21],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_c472210cb53195cacaeedc206577a2db = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3f2b40bbf385ceb61b534f0ccb1d791c = $(`<div id="html_3f2b40bbf385ceb61b534f0ccb1d791c" style="width: 100.0%; height: 100.0%;">     <b>Nova Délhi (Índia)</b><br>     Temp. Média Anual: <b>25.4 °C</b><br>     Temp. Mínima Absoluta: 7.8 °C<br>     Temp. Máxima Absoluta: 43.8 °C<br>     Precipitação Acumulada: <b>716.0 mm</b>     </div>`)[0];
+                popup_c472210cb53195cacaeedc206577a2db.setContent(html_3f2b40bbf385ceb61b534f0ccb1d791c);
+            
+        
+
+        circle_marker_9848b64fcf233f899db6512133af3876.bindPopup(popup_c472210cb53195cacaeedc206577a2db)
+        ;
+
+        
+    
+    
+            circle_marker_9848b64fcf233f899db6512133af3876.bindTooltip(
+                `<div>
+                     Nova Délhi: 25.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03a4118d816c1bdaecbbba5f63cea0fa = L.circleMarker(
+                [25.2, 55.27],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_86508c205278690f9fd57f2cb6389465 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5d2840acf6ea6d264e9aeefb287dae44 = $(`<div id="html_5d2840acf6ea6d264e9aeefb287dae44" style="width: 100.0%; height: 100.0%;">     <b>Dubai (Emirados Árabes)</b><br>     Temp. Média Anual: <b>28.5 °C</b><br>     Temp. Mínima Absoluta: 12.4 °C<br>     Temp. Máxima Absoluta: 46.6 °C<br>     Precipitação Acumulada: <b>37.1 mm</b>     </div>`)[0];
+                popup_86508c205278690f9fd57f2cb6389465.setContent(html_5d2840acf6ea6d264e9aeefb287dae44);
+            
+        
+
+        circle_marker_03a4118d816c1bdaecbbba5f63cea0fa.bindPopup(popup_86508c205278690f9fd57f2cb6389465)
+        ;
+
+        
+    
+    
+            circle_marker_03a4118d816c1bdaecbbba5f63cea0fa.bindTooltip(
+                `<div>
+                     Dubai: 28.5°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26ce59447d3d03fa03d86530e03ce85d = L.circleMarker(
+                [19.43, -99.13],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_4921b39f64b19f3f231ff5f25725f1de = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_30e2d1ee0c1ea567fcc4b27caf0c2e45 = $(`<div id="html_30e2d1ee0c1ea567fcc4b27caf0c2e45" style="width: 100.0%; height: 100.0%;">     <b>Cidade do México (México)</b><br>     Temp. Média Anual: <b>17.4 °C</b><br>     Temp. Mínima Absoluta: 5.1 °C<br>     Temp. Máxima Absoluta: 32.4 °C<br>     Precipitação Acumulada: <b>1400.4 mm</b>     </div>`)[0];
+                popup_4921b39f64b19f3f231ff5f25725f1de.setContent(html_30e2d1ee0c1ea567fcc4b27caf0c2e45);
+            
+        
+
+        circle_marker_26ce59447d3d03fa03d86530e03ce85d.bindPopup(popup_4921b39f64b19f3f231ff5f25725f1de)
+        ;
+
+        
+    
+    
+            circle_marker_26ce59447d3d03fa03d86530e03ce85d.bindTooltip(
+                `<div>
+                     Cidade do México: 17.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2aa48a906f31348ddfa9f85d8354bf00 = L.circleMarker(
+                [13.76, 100.5],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_9436674d131fb7a8fb54f61830b51274 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3f9f6a553704ef37952f88ce30b1a80b = $(`<div id="html_3f9f6a553704ef37952f88ce30b1a80b" style="width: 100.0%; height: 100.0%;">     <b>Bangkok (Tailândia)</b><br>     Temp. Média Anual: <b>28.2 °C</b><br>     Temp. Mínima Absoluta: 17.5 °C<br>     Temp. Máxima Absoluta: 38.8 °C<br>     Precipitação Acumulada: <b>1675.3 mm</b>     </div>`)[0];
+                popup_9436674d131fb7a8fb54f61830b51274.setContent(html_3f9f6a553704ef37952f88ce30b1a80b);
+            
+        
+
+        circle_marker_2aa48a906f31348ddfa9f85d8354bf00.bindPopup(popup_9436674d131fb7a8fb54f61830b51274)
+        ;
+
+        
+    
+    
+            circle_marker_2aa48a906f31348ddfa9f85d8354bf00.bindTooltip(
+                `<div>
+                     Bangkok: 28.2°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b42e7da87fac44520d46e8901e98b6e = L.circleMarker(
+                [6.52, 3.38],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_c6d1a44d51370166e63b317ae91ef211 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_18671811f29b63863b7558b93b52160b = $(`<div id="html_18671811f29b63863b7558b93b52160b" style="width: 100.0%; height: 100.0%;">     <b>Lagos (Nigéria)</b><br>     Temp. Média Anual: <b>27.2 °C</b><br>     Temp. Mínima Absoluta: 22.3 °C<br>     Temp. Máxima Absoluta: 34.8 °C<br>     Precipitação Acumulada: <b>1645.5 mm</b>     </div>`)[0];
+                popup_c6d1a44d51370166e63b317ae91ef211.setContent(html_18671811f29b63863b7558b93b52160b);
+            
+        
+
+        circle_marker_6b42e7da87fac44520d46e8901e98b6e.bindPopup(popup_c6d1a44d51370166e63b317ae91ef211)
+        ;
+
+        
+    
+    
+            circle_marker_6b42e7da87fac44520d46e8901e98b6e.bindTooltip(
+                `<div>
+                     Lagos: 27.2°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6637efd9022f8701fc741e7a4f5b073b = L.circleMarker(
+                [4.71, -74.07],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_37bada8102a8cc629596d402c08f30e9 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_dd2b29924d995486fc109ad1cb7a9db4 = $(`<div id="html_dd2b29924d995486fc109ad1cb7a9db4" style="width: 100.0%; height: 100.0%;">     <b>Bogotá (Colômbia)</b><br>     Temp. Média Anual: <b>13.7 °C</b><br>     Temp. Mínima Absoluta: 3.7 °C<br>     Temp. Máxima Absoluta: 22.9 °C<br>     Precipitação Acumulada: <b>1543.7 mm</b>     </div>`)[0];
+                popup_37bada8102a8cc629596d402c08f30e9.setContent(html_dd2b29924d995486fc109ad1cb7a9db4);
+            
+        
+
+        circle_marker_6637efd9022f8701fc741e7a4f5b073b.bindPopup(popup_37bada8102a8cc629596d402c08f30e9)
+        ;
+
+        
+    
+    
+            circle_marker_6637efd9022f8701fc741e7a4f5b073b.bindTooltip(
+                `<div>
+                     Bogotá: 13.7°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5dac02fd488ef4a8b248c350e7ef4a32 = L.circleMarker(
+                [1.35, 103.82],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_336306c91d85799e79943e43b5c0b4dd = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_687000437023eb240b1d5a4a0495f243 = $(`<div id="html_687000437023eb240b1d5a4a0495f243" style="width: 100.0%; height: 100.0%;">     <b>Singapura (Singapura)</b><br>     Temp. Média Anual: <b>26.7 °C</b><br>     Temp. Mínima Absoluta: 21.5 °C<br>     Temp. Máxima Absoluta: 34.0 °C<br>     Precipitação Acumulada: <b>2873.8 mm</b>     </div>`)[0];
+                popup_336306c91d85799e79943e43b5c0b4dd.setContent(html_687000437023eb240b1d5a4a0495f243);
+            
+        
+
+        circle_marker_5dac02fd488ef4a8b248c350e7ef4a32.bindPopup(popup_336306c91d85799e79943e43b5c0b4dd)
+        ;
+
+        
+    
+    
+            circle_marker_5dac02fd488ef4a8b248c350e7ef4a32.bindTooltip(
+                `<div>
+                     Singapura: 26.7°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1980d0d9438b99021f16726576e50cc1 = L.circleMarker(
+                [-3.12, -60.02],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_12f33a6ef18ebb81f85503f1ea73140b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_be6ff37a260592951ea61ceb9e015240 = $(`<div id="html_be6ff37a260592951ea61ceb9e015240" style="width: 100.0%; height: 100.0%;">     <b>Manaus (Brasil)</b><br>     Temp. Média Anual: <b>27.3 °C</b><br>     Temp. Mínima Absoluta: 22.8 °C<br>     Temp. Máxima Absoluta: 35.0 °C<br>     Precipitação Acumulada: <b>2317.9 mm</b>     </div>`)[0];
+                popup_12f33a6ef18ebb81f85503f1ea73140b.setContent(html_be6ff37a260592951ea61ceb9e015240);
+            
+        
+
+        circle_marker_1980d0d9438b99021f16726576e50cc1.bindPopup(popup_12f33a6ef18ebb81f85503f1ea73140b)
+        ;
+
+        
+    
+    
+            circle_marker_1980d0d9438b99021f16726576e50cc1.bindTooltip(
+                `<div>
+                     Manaus: 27.3°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37924d32424cb366f50788361c6f1184 = L.circleMarker(
+                [-1.29, 36.82],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_0ef02125f994013572829b1937f680fa = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_2de0e2b591d6721661b10d6482f3ce6c = $(`<div id="html_2de0e2b591d6721661b10d6482f3ce6c" style="width: 100.0%; height: 100.0%;">     <b>Nairóbi (Quênia)</b><br>     Temp. Média Anual: <b>19.4 °C</b><br>     Temp. Mínima Absoluta: 11.1 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>769.2 mm</b>     </div>`)[0];
+                popup_0ef02125f994013572829b1937f680fa.setContent(html_2de0e2b591d6721661b10d6482f3ce6c);
+            
+        
+
+        circle_marker_37924d32424cb366f50788361c6f1184.bindPopup(popup_0ef02125f994013572829b1937f680fa)
+        ;
+
+        
+    
+    
+            circle_marker_37924d32424cb366f50788361c6f1184.bindTooltip(
+                `<div>
+                     Nairóbi: 19.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0109ec761a4dae55c640dd4bb657e19b = L.circleMarker(
+                [-12.05, -77.04],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_e99d82efc59434e70e4e1c789f3b47fa = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9cf6c55e01d378d763dce0d8512aa2f7 = $(`<div id="html_9cf6c55e01d378d763dce0d8512aa2f7" style="width: 100.0%; height: 100.0%;">     <b>Lima (Peru)</b><br>     Temp. Média Anual: <b>18.7 °C</b><br>     Temp. Mínima Absoluta: 12.7 °C<br>     Temp. Máxima Absoluta: 26.7 °C<br>     Precipitação Acumulada: <b>61.1 mm</b>     </div>`)[0];
+                popup_e99d82efc59434e70e4e1c789f3b47fa.setContent(html_9cf6c55e01d378d763dce0d8512aa2f7);
+            
+        
+
+        circle_marker_0109ec761a4dae55c640dd4bb657e19b.bindPopup(popup_e99d82efc59434e70e4e1c789f3b47fa)
+        ;
+
+        
+    
+    
+            circle_marker_0109ec761a4dae55c640dd4bb657e19b.bindTooltip(
+                `<div>
+                     Lima: 18.7°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3d2de8e09a1978bf6c790b899be7401 = L.circleMarker(
+                [-23.55, -46.63],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_52e29af63dba9af2dcc1ca3e7621e7f5 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ee5168a0d3f2c412d328ef04cb326633 = $(`<div id="html_ee5168a0d3f2c412d328ef04cb326633" style="width: 100.0%; height: 100.0%;">     <b>São Paulo (Brasil)</b><br>     Temp. Média Anual: <b>20.4 °C</b><br>     Temp. Mínima Absoluta: 5.7 °C<br>     Temp. Máxima Absoluta: 35.9 °C<br>     Precipitação Acumulada: <b>1285.3 mm</b>     </div>`)[0];
+                popup_52e29af63dba9af2dcc1ca3e7621e7f5.setContent(html_ee5168a0d3f2c412d328ef04cb326633);
+            
+        
+
+        circle_marker_e3d2de8e09a1978bf6c790b899be7401.bindPopup(popup_52e29af63dba9af2dcc1ca3e7621e7f5)
+        ;
+
+        
+    
+    
+            circle_marker_e3d2de8e09a1978bf6c790b899be7401.bindTooltip(
+                `<div>
+                     São Paulo: 20.4°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3443c4a6af33fed90938bc80a9f28a0c = L.circleMarker(
+                [-26.2, 28.05],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_a0fd9a13c25c1853d2f634832c5e62ed = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_99406ac7fdd4ca43ea1726fb7a851afa = $(`<div id="html_99406ac7fdd4ca43ea1726fb7a851afa" style="width: 100.0%; height: 100.0%;">     <b>Joanesburgo (África do Sul)</b><br>     Temp. Média Anual: <b>15.7 °C</b><br>     Temp. Mínima Absoluta: -1.3 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>955.0 mm</b>     </div>`)[0];
+                popup_a0fd9a13c25c1853d2f634832c5e62ed.setContent(html_99406ac7fdd4ca43ea1726fb7a851afa);
+            
+        
+
+        circle_marker_3443c4a6af33fed90938bc80a9f28a0c.bindPopup(popup_a0fd9a13c25c1853d2f634832c5e62ed)
+        ;
+
+        
+    
+    
+            circle_marker_3443c4a6af33fed90938bc80a9f28a0c.bindTooltip(
+                `<div>
+                     Joanesburgo: 15.7°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_911f780d410a93037e456596f44b949c = L.circleMarker(
+                [-33.87, 151.21],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_51d63b75dda33428c500fed3a7c09113 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d35c5e9c64bc18bd419b9cde4eeb1e30 = $(`<div id="html_d35c5e9c64bc18bd419b9cde4eeb1e30" style="width: 100.0%; height: 100.0%;">     <b>Sydney (Austrália)</b><br>     Temp. Média Anual: <b>17.9 °C</b><br>     Temp. Mínima Absoluta: 3.6 °C<br>     Temp. Máxima Absoluta: 39.1 °C<br>     Precipitação Acumulada: <b>1265.3 mm</b>     </div>`)[0];
+                popup_51d63b75dda33428c500fed3a7c09113.setContent(html_d35c5e9c64bc18bd419b9cde4eeb1e30);
+            
+        
+
+        circle_marker_911f780d410a93037e456596f44b949c.bindPopup(popup_51d63b75dda33428c500fed3a7c09113)
+        ;
+
+        
+    
+    
+            circle_marker_911f780d410a93037e456596f44b949c.bindTooltip(
+                `<div>
+                     Sydney: 17.9°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b86469d0289d0c36d31dfebeaf553755 = L.circleMarker(
+                [-54.8, -68.3],
+                {"bubblingMouseEvents": true, "color": "#222", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1}
+            ).addTo(feature_group_73a96d250b112349c02198c0c9f26448);
+        
+    
+        var popup_06b55eabfb154c6ee558f7f93e70855b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_8fa8e6d5af374332223c4ce9af1b5fed = $(`<div id="html_8fa8e6d5af374332223c4ce9af1b5fed" style="width: 100.0%; height: 100.0%;">     <b>Ushuaia (Argentina)</b><br>     Temp. Média Anual: <b>5.1 °C</b><br>     Temp. Mínima Absoluta: -9.2 °C<br>     Temp. Máxima Absoluta: 20.9 °C<br>     Precipitação Acumulada: <b>1144.0 mm</b>     </div>`)[0];
+                popup_06b55eabfb154c6ee558f7f93e70855b.setContent(html_8fa8e6d5af374332223c4ce9af1b5fed);
+            
+        
+
+        circle_marker_b86469d0289d0c36d31dfebeaf553755.bindPopup(popup_06b55eabfb154c6ee558f7f93e70855b)
+        ;
+
+        
+    
+    
+            circle_marker_b86469d0289d0c36d31dfebeaf553755.bindTooltip(
+                `<div>
+                     Ushuaia: 5.1°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_fb037f534d52bcfd133ea4c92cbe5934 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_d5825013f3a7eb49cbf2b069fbe8b3d9 = L.circleMarker(
+                [64.15, -21.94],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.408181818181818, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_ad255136b9624e9d15b1a2f534b6a1d1 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6bbbb6377668d83bab2c9aded3433355 = $(`<div id="html_6bbbb6377668d83bab2c9aded3433355" style="width: 100.0%; height: 100.0%;">     <b>Reykjavik (Islândia)</b><br>     Temp. Média Anual: <b>6.1 °C</b><br>     Temp. Mínima Absoluta: -13.7 °C<br>     Temp. Máxima Absoluta: 19.8 °C<br>     Precipitação Acumulada: <b>1584.9 mm</b>     </div>`)[0];
+                popup_ad255136b9624e9d15b1a2f534b6a1d1.setContent(html_6bbbb6377668d83bab2c9aded3433355);
+            
+        
+
+        circle_marker_d5825013f3a7eb49cbf2b069fbe8b3d9.bindPopup(popup_ad255136b9624e9d15b1a2f534b6a1d1)
+        ;
+
+        
+    
+    
+            circle_marker_d5825013f3a7eb49cbf2b069fbe8b3d9.bindTooltip(
+                `<div>
+                     Reykjavik: 1584.9 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2520aa869910cb5883c0deb3bd878882 = L.circleMarker(
+                [55.75, 37.62],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.1836363636363645, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_310778e5c449918d47b31a450505d93c = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_78b111b3fc36af32332c410a78808781 = $(`<div id="html_78b111b3fc36af32332c410a78808781" style="width: 100.0%; height: 100.0%;">     <b>Moscou (Rússia)</b><br>     Temp. Média Anual: <b>8.1 °C</b><br>     Temp. Mínima Absoluta: -17.0 °C<br>     Temp. Máxima Absoluta: 35.1 °C<br>     Precipitação Acumulada: <b>680.2 mm</b>     </div>`)[0];
+                popup_310778e5c449918d47b31a450505d93c.setContent(html_78b111b3fc36af32332c410a78808781);
+            
+        
+
+        circle_marker_2520aa869910cb5883c0deb3bd878882.bindPopup(popup_310778e5c449918d47b31a450505d93c)
+        ;
+
+        
+    
+    
+            circle_marker_2520aa869910cb5883c0deb3bd878882.bindTooltip(
+                `<div>
+                     Moscou: 680.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6d4e6b61b11a46b91e9ccd2de973098 = L.circleMarker(
+                [51.51, -0.13],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.576363636363636, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_d9b9d68c0c0b75e88da19e4e18457921 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_ed8888122182ef89d7da7409fd53542b = $(`<div id="html_ed8888122182ef89d7da7409fd53542b" style="width: 100.0%; height: 100.0%;">     <b>Londres (Reino Unido)</b><br>     Temp. Média Anual: <b>12.4 °C</b><br>     Temp. Mínima Absoluta: -4.6 °C<br>     Temp. Máxima Absoluta: 33.5 °C<br>     Precipitação Acumulada: <b>613.4 mm</b>     </div>`)[0];
+                popup_d9b9d68c0c0b75e88da19e4e18457921.setContent(html_ed8888122182ef89d7da7409fd53542b);
+            
+        
+
+        circle_marker_f6d4e6b61b11a46b91e9ccd2de973098.bindPopup(popup_d9b9d68c0c0b75e88da19e4e18457921)
+        ;
+
+        
+    
+    
+            circle_marker_f6d4e6b61b11a46b91e9ccd2de973098.bindTooltip(
+                `<div>
+                     Londres: 613.4 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c3e9fa052ddedb887954194319b3921 = L.circleMarker(
+                [40.71, -74.01],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.2, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_aff6f392ddad43e89a67295c9fcd56b8 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_8534df4dc847fe81d6abb28a7222d823 = $(`<div id="html_8534df4dc847fe81d6abb28a7222d823" style="width: 100.0%; height: 100.0%;">     <b>Nova York (EUA)</b><br>     Temp. Média Anual: <b>12.5 °C</b><br>     Temp. Mínima Absoluta: -16.8 °C<br>     Temp. Máxima Absoluta: 40.4 °C<br>     Precipitação Acumulada: <b>1122.0 mm</b>     </div>`)[0];
+                popup_aff6f392ddad43e89a67295c9fcd56b8.setContent(html_8534df4dc847fe81d6abb28a7222d823);
+            
+        
+
+        circle_marker_6c3e9fa052ddedb887954194319b3921.bindPopup(popup_aff6f392ddad43e89a67295c9fcd56b8)
+        ;
+
+        
+    
+    
+            circle_marker_6c3e9fa052ddedb887954194319b3921.bindTooltip(
+                `<div>
+                     Nova York: 1122.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9822317a2de265bf5bd8dab439aa5853 = L.circleMarker(
+                [35.68, 139.69],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.019090909090908, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_dc1da044564b3c534af81124be438248 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_8143a81fc7c577709c6acfd89b9d9f8c = $(`<div id="html_8143a81fc7c577709c6acfd89b9d9f8c" style="width: 100.0%; height: 100.0%;">     <b>Tóquio (Japão)</b><br>     Temp. Média Anual: <b>16.8 °C</b><br>     Temp. Mínima Absoluta: -1.9 °C<br>     Temp. Máxima Absoluta: 38.7 °C<br>     Precipitação Acumulada: <b>1322.1 mm</b>     </div>`)[0];
+                popup_dc1da044564b3c534af81124be438248.setContent(html_8143a81fc7c577709c6acfd89b9d9f8c);
+            
+        
+
+        circle_marker_9822317a2de265bf5bd8dab439aa5853.bindPopup(popup_dc1da044564b3c534af81124be438248)
+        ;
+
+        
+    
+    
+            circle_marker_9822317a2de265bf5bd8dab439aa5853.bindTooltip(
+                `<div>
+                     Tóquio: 1322.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c4f3dd168022bc5c93943e3b6c7944e = L.circleMarker(
+                [30.04, 31.24],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_0cd20b5a37f3c50481f04d6ec2487801 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e703418721cfc03ae8392b90c10d74e4 = $(`<div id="html_e703418721cfc03ae8392b90c10d74e4" style="width: 100.0%; height: 100.0%;">     <b>Cairo (Egito)</b><br>     Temp. Média Anual: <b>24.2 °C</b><br>     Temp. Mínima Absoluta: 6.7 °C<br>     Temp. Máxima Absoluta: 44.4 °C<br>     Precipitação Acumulada: <b>14.2 mm</b>     </div>`)[0];
+                popup_0cd20b5a37f3c50481f04d6ec2487801.setContent(html_e703418721cfc03ae8392b90c10d74e4);
+            
+        
+
+        circle_marker_8c4f3dd168022bc5c93943e3b6c7944e.bindPopup(popup_0cd20b5a37f3c50481f04d6ec2487801)
+        ;
+
+        
+    
+    
+            circle_marker_8c4f3dd168022bc5c93943e3b6c7944e.bindTooltip(
+                `<div>
+                     Cairo: 14.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e672eb0631957f8bf93bc825adb3d212 = L.circleMarker(
+                [28.61, 77.21],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.509090909090909, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_db50d78247e1543b6fc41ab7af942848 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_de33d11179e01b02d8b9bfee6a9078f8 = $(`<div id="html_de33d11179e01b02d8b9bfee6a9078f8" style="width: 100.0%; height: 100.0%;">     <b>Nova Délhi (Índia)</b><br>     Temp. Média Anual: <b>25.4 °C</b><br>     Temp. Mínima Absoluta: 7.8 °C<br>     Temp. Máxima Absoluta: 43.8 °C<br>     Precipitação Acumulada: <b>716.0 mm</b>     </div>`)[0];
+                popup_db50d78247e1543b6fc41ab7af942848.setContent(html_de33d11179e01b02d8b9bfee6a9078f8);
+            
+        
+
+        circle_marker_e672eb0631957f8bf93bc825adb3d212.bindPopup(popup_db50d78247e1543b6fc41ab7af942848)
+        ;
+
+        
+    
+    
+            circle_marker_e672eb0631957f8bf93bc825adb3d212.bindTooltip(
+                `<div>
+                     Nova Délhi: 716.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1daef74018032d0eb4974dfe3f105b46 = L.circleMarker(
+                [25.2, 55.27],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_b8631645e00f2a66d66c8ae3951e9d8e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_df52f86f36fef2d7efa9f6662e187207 = $(`<div id="html_df52f86f36fef2d7efa9f6662e187207" style="width: 100.0%; height: 100.0%;">     <b>Dubai (Emirados Árabes)</b><br>     Temp. Média Anual: <b>28.5 °C</b><br>     Temp. Mínima Absoluta: 12.4 °C<br>     Temp. Máxima Absoluta: 46.6 °C<br>     Precipitação Acumulada: <b>37.1 mm</b>     </div>`)[0];
+                popup_b8631645e00f2a66d66c8ae3951e9d8e.setContent(html_df52f86f36fef2d7efa9f6662e187207);
+            
+        
+
+        circle_marker_1daef74018032d0eb4974dfe3f105b46.bindPopup(popup_b8631645e00f2a66d66c8ae3951e9d8e)
+        ;
+
+        
+    
+    
+            circle_marker_1daef74018032d0eb4974dfe3f105b46.bindTooltip(
+                `<div>
+                     Dubai: 37.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1febbf8368853eb789ab840bfd5ecafe = L.circleMarker(
+                [19.43, -99.13],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.730909090909092, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_0453b651ee67d1fde79f8c81d9025a26 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_4246ec4930691056d2f0bf5a5cac284e = $(`<div id="html_4246ec4930691056d2f0bf5a5cac284e" style="width: 100.0%; height: 100.0%;">     <b>Cidade do México (México)</b><br>     Temp. Média Anual: <b>17.4 °C</b><br>     Temp. Mínima Absoluta: 5.1 °C<br>     Temp. Máxima Absoluta: 32.4 °C<br>     Precipitação Acumulada: <b>1400.4 mm</b>     </div>`)[0];
+                popup_0453b651ee67d1fde79f8c81d9025a26.setContent(html_4246ec4930691056d2f0bf5a5cac284e);
+            
+        
+
+        circle_marker_1febbf8368853eb789ab840bfd5ecafe.bindPopup(popup_0453b651ee67d1fde79f8c81d9025a26)
+        ;
+
+        
+    
+    
+            circle_marker_1febbf8368853eb789ab840bfd5ecafe.bindTooltip(
+                `<div>
+                     Cidade do México: 1400.4 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0e7959acab6e72fc9393b50a54c658d = L.circleMarker(
+                [13.76, 100.5],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.23, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_3024fc164bf44d81d8a45fec44479acb = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_140451e29a6a1c51c14bcc9e064c54f4 = $(`<div id="html_140451e29a6a1c51c14bcc9e064c54f4" style="width: 100.0%; height: 100.0%;">     <b>Bangkok (Tailândia)</b><br>     Temp. Média Anual: <b>28.2 °C</b><br>     Temp. Mínima Absoluta: 17.5 °C<br>     Temp. Máxima Absoluta: 38.8 °C<br>     Precipitação Acumulada: <b>1675.3 mm</b>     </div>`)[0];
+                popup_3024fc164bf44d81d8a45fec44479acb.setContent(html_140451e29a6a1c51c14bcc9e064c54f4);
+            
+        
+
+        circle_marker_c0e7959acab6e72fc9393b50a54c658d.bindPopup(popup_3024fc164bf44d81d8a45fec44479acb)
+        ;
+
+        
+    
+    
+            circle_marker_c0e7959acab6e72fc9393b50a54c658d.bindTooltip(
+                `<div>
+                     Bangkok: 1675.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe0cd58dbc5dc83999ba28db5868bd7a = L.circleMarker(
+                [6.52, 3.38],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.959090909090909, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_1f5498a33614e48e10810d56230d44a6 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_75e2b2c8c14018b14613d8033a1e5044 = $(`<div id="html_75e2b2c8c14018b14613d8033a1e5044" style="width: 100.0%; height: 100.0%;">     <b>Lagos (Nigéria)</b><br>     Temp. Média Anual: <b>27.2 °C</b><br>     Temp. Mínima Absoluta: 22.3 °C<br>     Temp. Máxima Absoluta: 34.8 °C<br>     Precipitação Acumulada: <b>1645.5 mm</b>     </div>`)[0];
+                popup_1f5498a33614e48e10810d56230d44a6.setContent(html_75e2b2c8c14018b14613d8033a1e5044);
+            
+        
+
+        circle_marker_fe0cd58dbc5dc83999ba28db5868bd7a.bindPopup(popup_1f5498a33614e48e10810d56230d44a6)
+        ;
+
+        
+    
+    
+            circle_marker_fe0cd58dbc5dc83999ba28db5868bd7a.bindTooltip(
+                `<div>
+                     Lagos: 1645.5 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a4b68a7cdaa3a265075df699e7de550 = L.circleMarker(
+                [4.71, -74.07],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.033636363636363, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_8b4c64f19d8242a88938e886f37cd35b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_880ba9ad92214d19f5b97d039d445cb4 = $(`<div id="html_880ba9ad92214d19f5b97d039d445cb4" style="width: 100.0%; height: 100.0%;">     <b>Bogotá (Colômbia)</b><br>     Temp. Média Anual: <b>13.7 °C</b><br>     Temp. Mínima Absoluta: 3.7 °C<br>     Temp. Máxima Absoluta: 22.9 °C<br>     Precipitação Acumulada: <b>1543.7 mm</b>     </div>`)[0];
+                popup_8b4c64f19d8242a88938e886f37cd35b.setContent(html_880ba9ad92214d19f5b97d039d445cb4);
+            
+        
+
+        circle_marker_7a4b68a7cdaa3a265075df699e7de550.bindPopup(popup_8b4c64f19d8242a88938e886f37cd35b)
+        ;
+
+        
+    
+    
+            circle_marker_7a4b68a7cdaa3a265075df699e7de550.bindTooltip(
+                `<div>
+                     Bogotá: 1543.7 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_777c1e66551a6c3e37dac312e1a24e60 = L.circleMarker(
+                [1.35, 103.82],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.12545454545455, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_60813521cf9c05fd01f6cdf8a2af8fda = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_356f43cfd937241d6fc5aa7e826767b8 = $(`<div id="html_356f43cfd937241d6fc5aa7e826767b8" style="width: 100.0%; height: 100.0%;">     <b>Singapura (Singapura)</b><br>     Temp. Média Anual: <b>26.7 °C</b><br>     Temp. Mínima Absoluta: 21.5 °C<br>     Temp. Máxima Absoluta: 34.0 °C<br>     Precipitação Acumulada: <b>2873.8 mm</b>     </div>`)[0];
+                popup_60813521cf9c05fd01f6cdf8a2af8fda.setContent(html_356f43cfd937241d6fc5aa7e826767b8);
+            
+        
+
+        circle_marker_777c1e66551a6c3e37dac312e1a24e60.bindPopup(popup_60813521cf9c05fd01f6cdf8a2af8fda)
+        ;
+
+        
+    
+    
+            circle_marker_777c1e66551a6c3e37dac312e1a24e60.bindTooltip(
+                `<div>
+                     Singapura: 2873.8 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9715e70ba61347a7c9453f02a47a2b2 = L.circleMarker(
+                [-3.12, -60.02],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.071818181818184, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_c74397661dc0bc432cd0a0ce7e503b4b = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a61841e851fbade05647fd1a1b3f1238 = $(`<div id="html_a61841e851fbade05647fd1a1b3f1238" style="width: 100.0%; height: 100.0%;">     <b>Manaus (Brasil)</b><br>     Temp. Média Anual: <b>27.3 °C</b><br>     Temp. Mínima Absoluta: 22.8 °C<br>     Temp. Máxima Absoluta: 35.0 °C<br>     Precipitação Acumulada: <b>2317.9 mm</b>     </div>`)[0];
+                popup_c74397661dc0bc432cd0a0ce7e503b4b.setContent(html_a61841e851fbade05647fd1a1b3f1238);
+            
+        
+
+        circle_marker_f9715e70ba61347a7c9453f02a47a2b2.bindPopup(popup_c74397661dc0bc432cd0a0ce7e503b4b)
+        ;
+
+        
+    
+    
+            circle_marker_f9715e70ba61347a7c9453f02a47a2b2.bindTooltip(
+                `<div>
+                     Manaus: 2317.9 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_779bdac88c04e16293643c21f63bc9e9 = L.circleMarker(
+                [-1.29, 36.82],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.992727272727273, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_9ae39eabf5766e2321341d3cf15fa585 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_25269aff5f29c79999cf98bd908fbf00 = $(`<div id="html_25269aff5f29c79999cf98bd908fbf00" style="width: 100.0%; height: 100.0%;">     <b>Nairóbi (Quênia)</b><br>     Temp. Média Anual: <b>19.4 °C</b><br>     Temp. Mínima Absoluta: 11.1 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>769.2 mm</b>     </div>`)[0];
+                popup_9ae39eabf5766e2321341d3cf15fa585.setContent(html_25269aff5f29c79999cf98bd908fbf00);
+            
+        
+
+        circle_marker_779bdac88c04e16293643c21f63bc9e9.bindPopup(popup_9ae39eabf5766e2321341d3cf15fa585)
+        ;
+
+        
+    
+    
+            circle_marker_779bdac88c04e16293643c21f63bc9e9.bindTooltip(
+                `<div>
+                     Nairóbi: 769.2 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b146356ba539ad17be750c73060507d = L.circleMarker(
+                [-12.05, -77.04],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_40979bd8be861a89379f1c4ceb050c94 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_78f4d952483746a32dbf8acfa9d29e54 = $(`<div id="html_78f4d952483746a32dbf8acfa9d29e54" style="width: 100.0%; height: 100.0%;">     <b>Lima (Peru)</b><br>     Temp. Média Anual: <b>18.7 °C</b><br>     Temp. Mínima Absoluta: 12.7 °C<br>     Temp. Máxima Absoluta: 26.7 °C<br>     Precipitação Acumulada: <b>61.1 mm</b>     </div>`)[0];
+                popup_40979bd8be861a89379f1c4ceb050c94.setContent(html_78f4d952483746a32dbf8acfa9d29e54);
+            
+        
+
+        circle_marker_0b146356ba539ad17be750c73060507d.bindPopup(popup_40979bd8be861a89379f1c4ceb050c94)
+        ;
+
+        
+    
+    
+            circle_marker_0b146356ba539ad17be750c73060507d.bindTooltip(
+                `<div>
+                     Lima: 61.1 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f30d49682caf61e425c55013b030436e = L.circleMarker(
+                [-23.55, -46.63],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.684545454545454, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_3deb4af9940f03058c0b7584a715babd = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a71651e43654fc6bc8b3fbf2cbb53599 = $(`<div id="html_a71651e43654fc6bc8b3fbf2cbb53599" style="width: 100.0%; height: 100.0%;">     <b>São Paulo (Brasil)</b><br>     Temp. Média Anual: <b>20.4 °C</b><br>     Temp. Mínima Absoluta: 5.7 °C<br>     Temp. Máxima Absoluta: 35.9 °C<br>     Precipitação Acumulada: <b>1285.3 mm</b>     </div>`)[0];
+                popup_3deb4af9940f03058c0b7584a715babd.setContent(html_a71651e43654fc6bc8b3fbf2cbb53599);
+            
+        
+
+        circle_marker_f30d49682caf61e425c55013b030436e.bindPopup(popup_3deb4af9940f03058c0b7584a715babd)
+        ;
+
+        
+    
+    
+            circle_marker_f30d49682caf61e425c55013b030436e.bindTooltip(
+                `<div>
+                     São Paulo: 1285.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e336e832bc483f70130930cab95427e = L.circleMarker(
+                [-26.2, 28.05],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.681818181818182, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_fd39941ac4ec5d6db33bb63157529733 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_0cbe566f6a5be2dfb06ebcc83edd12b2 = $(`<div id="html_0cbe566f6a5be2dfb06ebcc83edd12b2" style="width: 100.0%; height: 100.0%;">     <b>Joanesburgo (África do Sul)</b><br>     Temp. Média Anual: <b>15.7 °C</b><br>     Temp. Mínima Absoluta: -1.3 °C<br>     Temp. Máxima Absoluta: 31.1 °C<br>     Precipitação Acumulada: <b>955.0 mm</b>     </div>`)[0];
+                popup_fd39941ac4ec5d6db33bb63157529733.setContent(html_0cbe566f6a5be2dfb06ebcc83edd12b2);
+            
+        
+
+        circle_marker_0e336e832bc483f70130930cab95427e.bindPopup(popup_fd39941ac4ec5d6db33bb63157529733)
+        ;
+
+        
+    
+    
+            circle_marker_0e336e832bc483f70130930cab95427e.bindTooltip(
+                `<div>
+                     Joanesburgo: 955.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42351345eed4cf1aa50b4e52f16b47cf = L.circleMarker(
+                [-33.87, 151.21],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.502727272727272, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_eb7d45102454e3751f1d6fa4404114e8 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9447e577de6941793ebaced987896414 = $(`<div id="html_9447e577de6941793ebaced987896414" style="width: 100.0%; height: 100.0%;">     <b>Sydney (Austrália)</b><br>     Temp. Média Anual: <b>17.9 °C</b><br>     Temp. Mínima Absoluta: 3.6 °C<br>     Temp. Máxima Absoluta: 39.1 °C<br>     Precipitação Acumulada: <b>1265.3 mm</b>     </div>`)[0];
+                popup_eb7d45102454e3751f1d6fa4404114e8.setContent(html_9447e577de6941793ebaced987896414);
+            
+        
+
+        circle_marker_42351345eed4cf1aa50b4e52f16b47cf.bindPopup(popup_eb7d45102454e3751f1d6fa4404114e8)
+        ;
+
+        
+    
+    
+            circle_marker_42351345eed4cf1aa50b4e52f16b47cf.bindTooltip(
+                `<div>
+                     Sydney: 1265.3 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed982876bd047aaa10004e826cf5b9d7 = L.circleMarker(
+                [-54.8, -68.3],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3182bd", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.4, "stroke": true, "weight": 1}
+            ).addTo(feature_group_fb037f534d52bcfd133ea4c92cbe5934);
+        
+    
+        var popup_d888d6857a1b119f88eba056a6496559 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_9fb54a69bad1b98d9045b68f0e3ee5f4 = $(`<div id="html_9fb54a69bad1b98d9045b68f0e3ee5f4" style="width: 100.0%; height: 100.0%;">     <b>Ushuaia (Argentina)</b><br>     Temp. Média Anual: <b>5.1 °C</b><br>     Temp. Mínima Absoluta: -9.2 °C<br>     Temp. Máxima Absoluta: 20.9 °C<br>     Precipitação Acumulada: <b>1144.0 mm</b>     </div>`)[0];
+                popup_d888d6857a1b119f88eba056a6496559.setContent(html_9fb54a69bad1b98d9045b68f0e3ee5f4);
+            
+        
+
+        circle_marker_ed982876bd047aaa10004e826cf5b9d7.bindPopup(popup_d888d6857a1b119f88eba056a6496559)
+        ;
+
+        
+    
+    
+            circle_marker_ed982876bd047aaa10004e826cf5b9d7.bindTooltip(
+                `<div>
+                     Ushuaia: 1144.0 mm
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_840917b86daf98264cb5410b1b814224 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7df0555094d977ce042635ab150ac73e = L.circleMarker(
+                [25.2, 55.27],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(feature_group_840917b86daf98264cb5410b1b814224);
+        
+    
+        var popup_fc57d266c4d27ae8b8eb0dcf9ed99f41 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82d42e5925b1b29d026d3026a8980b22 = $(`<div id="html_82d42e5925b1b29d026d3026a8980b22" style="width: 100.0%; height: 100.0%;"><b>Dubai</b><br>Temp. Média: 28.5°C</div>`)[0];
+                popup_fc57d266c4d27ae8b8eb0dcf9ed99f41.setContent(html_82d42e5925b1b29d026d3026a8980b22);
+            
+        
+
+        circle_marker_7df0555094d977ce042635ab150ac73e.bindPopup(popup_fc57d266c4d27ae8b8eb0dcf9ed99f41)
+        ;
+
+        
+    
+    
+            circle_marker_7df0555094d977ce042635ab150ac73e.bindTooltip(
+                `<div>
+                     TOP 10% QUENTE - Dubai: 28.5°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_880ead47e7b63e99c6734c175b9f1613 = L.circleMarker(
+                [13.76, 100.5],
+                {"bubblingMouseEvents": true, "color": "#000000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 2}
+            ).addTo(feature_group_840917b86daf98264cb5410b1b814224);
+        
+    
+        var popup_11539d41b47f15cdcda24376edb4d3d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1dfc3ef6dcb2f1cfbe203ccb339dfe0b = $(`<div id="html_1dfc3ef6dcb2f1cfbe203ccb339dfe0b" style="width: 100.0%; height: 100.0%;"><b>Bangkok</b><br>Temp. Média: 28.2°C</div>`)[0];
+                popup_11539d41b47f15cdcda24376edb4d3d6.setContent(html_1dfc3ef6dcb2f1cfbe203ccb339dfe0b);
+            
+        
+
+        circle_marker_880ead47e7b63e99c6734c175b9f1613.bindPopup(popup_11539d41b47f15cdcda24376edb4d3d6)
+        ;
+
+        
+    
+    
+            circle_marker_880ead47e7b63e99c6734c175b9f1613.bindTooltip(
+                `<div>
+                     TOP 10% QUENTE - Bangkok: 28.2°C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_f79513bfa5e08db4770178d8d2a810ce);
+        
+    
+            var tile_layer_d9d12bad2e5fc9acf559aa3d1bd1e1d7 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_43e3494a14d6b4cc82b20bd2c9516e7a = new L.Control.MiniMap(
+                tile_layer_d9d12bad2e5fc9acf559aa3d1bd1e1d7,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_f79513bfa5e08db4770178d8d2a810ce.addControl(mini_map_43e3494a14d6b4cc82b20bd2c9516e7a);
+        
+    
+            var layer_control_de185db86cba76ddd4b96580dd075fa1_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_045e1b5f2e40f6168c267c9bd4bd87e6,
+                },
+                overlays :  {
+                    "Temperatura (Cor) \u0026 Precipita\u00e7\u00e3o (Tamanho)" : feature_group_234a5dda68586dc065a59830ae0ba2a7,
+                    "Apenas Temperatura M\u00e9dia" : feature_group_73a96d250b112349c02198c0c9f26448,
+                    "Apenas Precipita\u00e7\u00e3o Acumulada" : feature_group_fb037f534d52bcfd133ea4c92cbe5934,
+                    "Top 10% Mais Quentes (\u2265 27.4\u00b0C)" : feature_group_840917b86daf98264cb5410b1b814224,
+                },
+            };
+            let layer_control_de185db86cba76ddd4b96580dd075fa1 = L.control.layers(
+                layer_control_de185db86cba76ddd4b96580dd075fa1_layers.base_layers,
+                layer_control_de185db86cba76ddd4b96580dd075fa1_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_f79513bfa5e08db4770178d8d2a810ce);
+
+        
+</script>
+</html>

@@ -1,5 +1,14 @@
+jupyter
 numpy
 pandas
+requests
+geopandas
 matplotlib
-jupyter
 seaborn
+plotnine
+plotly
+folium
+dash
+streamlit
+scikit-learn
+yellowbrick
